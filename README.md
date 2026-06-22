@@ -8,7 +8,7 @@ Live Demo → [Deploy link here after Netlify deploy]
 
 ## 📸 Preview
 
-## ![the vscode image](<Screenshot 2026-06-22 235556-1.png>)
+## ![VS Code Clone Preview](./preview.png)
 
 ## 🛠️ Built With
 
