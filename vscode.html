@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VS Code Clone</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="vscode.css" />
+</head>
+<body>
+
+  <!-- TOP NAVBAR -->
+  <nav>
+    <section class="navSec1">
+      <img class="logo"
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Visual_Studio_Code_1.35_icon.svg/960px-Visual_Studio_Code_1.35_icon.svg.png"
+        alt="VS Code Logo"
+      />
+      <p>File</p>
+      <p>Edit</p>
+      <p>Selection</p>
+      <p>View</p>
+      <p>Go</p>
+      <p>Run</p>
+      <p>Terminal</p>
+      <p>Help</p>
+    </section>
+
+    <section class="navSec2">
+      <span class="navArrow"><i class="fa-solid fa-chevron-left"></i></span>
+      <span class="navArrow"><i class="fa-solid fa-chevron-right"></i></span>
+      <div class="searchBar">
+        <i class="fa-solid fa-magnifying-glass searchIcon"></i>
+        <input type="text" placeholder="index.html — my-project" />
+      </div>
+    </section>
+
+    <section class="navSec3">
+      <span class="winBtn" title="Minimize"><i class="fa-solid fa-minus"></i></span>
+      <span class="winBtn" title="Maximize"><i class="fa-regular fa-square"></i></span>
+      <span class="winBtn close" title="Close"><i class="fa-solid fa-xmark"></i></span>
+    </section>
+  </nav>
+
+  <!-- MAIN AREA -->
+  <main>
+
+    <!-- ACTIVITY BAR (left strip) -->
+    <aside>
+      <section class="asideSec1">
+        <i class="fa-regular fa-clone active" title="Explorer"></i>
+        <i class="fa-solid fa-magnifying-glass" title="Search"></i>
+        <i class="fa-solid fa-code-branch" title="Source Control"></i>
+        <i class="fa-solid fa-bug" title="Run & Debug"></i>
+        <i class="fa-solid fa-puzzle-piece" title="Extensions"></i>
+      </section>
+      <section class="asideSec2">
+        <i class="fa-solid fa-user-large" title="Account"></i>
+        <i class="fa-solid fa-gear" title="Settings"></i>
+      </section>
+    </aside>
+
+    <!-- FILE EXPLORER SIDEBAR -->
+    <section class="sidebar">
+      <p class="sidebarTitle">EXPLORER</p>
+
+      <div class="fileTree">
+        <!-- Root Folder -->
+        <p class="folder">
+          <i class="fa-solid fa-chevron-down folderArrow"></i>
+          <i class="fa-solid fa-folder-open" style="color:#e8c078"></i>
+          my-project
+        </p>
+
+        <!-- src subfolder -->
+        <p class="folder subFolder">
+          <i class="fa-solid fa-chevron-right folderArrow"></i>
+          <i class="fa-solid fa-folder" style="color:#dcb862"></i>
+          src
+        </p>
+
+        <!-- Files -->
+        <p class="file active">
+          <i class="fa-brands fa-html5" style="color:#e37933"></i>
+          index.html
+        </p>
+        <p class="file">
+          <i class="fa-brands fa-css3-alt" style="color:#519aba"></i>
+          vscode.css
+        </p>
+        <p class="file">
+          <i class="fa-brands fa-js" style="color:#f1e05a"></i>
+          script.js
+        </p>
+        <p class="file">
+          <i class="fa-solid fa-file-code" style="color:#89a6c8"></i>
+          README.md
+        </p>
+        <p class="file">
+          <i class="fa-solid fa-file-lines" style="color:#7d9b6e"></i>
+          .gitignore
+        </p>
+        <p class="file">
+          <i class="fa-solid fa-cube" style="color:#cb9e5a"></i>
+          package.json
+        </p>
+      </div>
+    </section>
+
+    <!-- CODE EDITOR AREA -->
+    <section class="mainSecLeft">
+
+      <!-- TAB BAR -->
+      <div class="tabBar">
+        <div class="tab active">
+          <i class="fa-brands fa-html5" style="color:#e37933"></i>
+          index.html
+          <i class="fa-solid fa-xmark tabClose"></i>
+        </div>
+        <div class="tab">
+          <i class="fa-brands fa-css3-alt" style="color:#519aba"></i>
+          vscode.css
+          <i class="fa-solid fa-circle tabDot"></i>
+        </div>
+        <div class="tab">
+          <i class="fa-brands fa-js" style="color:#f1e05a"></i>
+          script.js
+          <i class="fa-solid fa-xmark tabClose"></i>
+        </div>
+      </div>
+
+      <!-- BREADCRUMB -->
+      <div class="breadcrumb">
+        <span><i class="fa-solid fa-folder-open" style="color:#e8c078; font-size:12px"></i> my-project</span>
+        <span class="breadSep"><i class="fa-solid fa-chevron-right"></i></span>
+        <span><i class="fa-brands fa-html5" style="color:#e37933; font-size:12px"></i> index.html</span>
+      </div>
+
+      <!-- CODEPEN EMBED (mock editor content) -->
+      <iframe
+        style="width:100%; height:calc(94vh - 35px - 28px);"
+        scrolling="no"
+        title="HTML, CSS, JavaScript"
+        src="https://codepen.io/mawuena/embed/NWRQNay?default-tab=html%2Cresult&editable=true"
+        frameborder="no"
+        loading="lazy"
+        allowtransparency="true"
+      ></iframe>
+
+    </section>
+  </main>
+
+  <!-- STATUS BAR (bottom) -->
+  <footer class="statusBar">
+    <span class="statusItem">
+      <i class="fa-solid fa-code-branch"></i> main
+    </span>
+    <span class="statusItem">
+      <i class="fa-solid fa-circle-xmark"></i> 0
+      <i class="fa-solid fa-triangle-exclamation"></i> 0
+    </span>
+    <span class="statusItem">
+      <i class="fa-solid fa-sync-alt spin"></i> Syncing…
+    </span>
+    <span class="statusRight">
+      <span class="statusItem">Ln 1, Col 1</span>
+      <span class="statusItem">Spaces: 2</span>
+      <span class="statusItem">UTF-8</span>
+      <span class="statusItem">LF</span>
+      <span class="statusItem">HTML</span>
+      <span class="statusItem"><i class="fa-solid fa-bell"></i></span>
+    </span>
+  </footer>
+
+</body>
+</html>

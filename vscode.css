@@ -1,0 +1,382 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== TOP NAVBAR ===== */
+nav {
+  height: 35px;
+  background: rgb(60, 60, 60);
+  display: flex;
+  align-items: center;
+  color: rgb(220, 220, 220);
+  font-size: 13px;
+  user-select: none;
+  -webkit-app-region: drag;
+}
+
+.navSec1 {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: 38%;
+  padding-left: 8px;
+}
+
+.navSec1 p {
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.navSec1 p:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.logo {
+  height: 20px;
+  margin-right: 6px;
+  flex-shrink: 0;
+}
+
+/* Center section - Search */
+.navSec2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 40%;
+}
+
+.navArrow {
+  color: #ccc;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+
+.navArrow:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.searchBar {
+  display: flex;
+  align-items: center;
+  background: rgb(80, 80, 80);
+  border-radius: 6px;
+  width: 70%;
+  height: 22px;
+  padding: 0 10px;
+  gap: 6px;
+  border: 1px solid transparent;
+}
+
+.searchBar:hover {
+  border-color: rgba(255,255,255,0.15);
+}
+
+.searchIcon {
+  font-size: 11px;
+  color: #aaa;
+  flex-shrink: 0;
+}
+
+.searchBar input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: rgb(200, 200, 200);
+  font-size: 12px;
+  width: 100%;
+}
+
+/* Window control buttons */
+.navSec3 {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 22%;
+  gap: 0;
+}
+
+.winBtn {
+  width: 46px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  cursor: pointer;
+  color: #ccc;
+  transition: background 0.15s;
+}
+
+.winBtn:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+.winBtn.close:hover {
+  background: #e81123;
+  color: white;
+}
+
+/* ===== MAIN LAYOUT ===== */
+main {
+  display: flex;
+  height: calc(100vh - 35px - 22px);
+}
+
+/* ===== ACTIVITY BAR (left strip) ===== */
+aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 48px;
+  height: 100%;
+  background: rgb(51, 51, 51);
+  padding: 8px 0;
+  flex-shrink: 0;
+}
+
+.asideSec1,
+.asideSec2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.asideSec1 i,
+.asideSec2 i {
+  font-size: 22px;
+  color: rgba(255,255,255,0.4);
+  cursor: pointer;
+  width: 100%;
+  text-align: center;
+  padding: 10px 0;
+  border-left: 2px solid transparent;
+  transition: color 0.15s;
+}
+
+.asideSec1 i:hover,
+.asideSec2 i:hover {
+  color: rgba(255,255,255,0.85);
+}
+
+.asideSec1 i.active {
+  color: #ffffff;
+  border-left: 2px solid #007acc;
+}
+
+/* ===== FILE EXPLORER SIDEBAR ===== */
+.sidebar {
+  width: 240px;
+  height: 100%;
+  background: rgb(37, 37, 38);
+  color: #ccc;
+  overflow-y: auto;
+  flex-shrink: 0;
+  border-right: 1px solid rgb(60, 60, 60);
+}
+
+.sidebarTitle {
+  font-size: 11px;
+  color: #bbb;
+  padding: 10px 12px 6px;
+  letter-spacing: 1.2px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.folder {
+  padding: 4px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #ddd;
+}
+
+.folder:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+.subFolder {
+  padding-left: 22px;
+}
+
+.folderArrow {
+  font-size: 10px;
+  color: #888;
+  width: 10px;
+}
+
+.file {
+  padding: 3px 10px 3px 28px;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #ccc;
+}
+
+.file:hover {
+  background: rgba(255,255,255,0.06);
+}
+
+.file.active {
+  background: rgb(55, 55, 60);
+  color: #fff;
+}
+
+/* ===== EDITOR AREA ===== */
+.mainSecLeft {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: rgb(30, 30, 30);
+  overflow: hidden;
+}
+
+/* ===== TAB BAR ===== */
+.tabBar {
+  display: flex;
+  background: rgb(37, 37, 38);
+  height: 35px;
+  flex-shrink: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.tabBar::-webkit-scrollbar {
+  height: 3px;
+}
+
+.tabBar::-webkit-scrollbar-thumb {
+  background: #555;
+}
+
+.tab {
+  padding: 0 14px;
+  font-size: 13px;
+  color: rgb(140, 140, 140);
+  cursor: pointer;
+  border-right: 1px solid rgb(30, 30, 30);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgb(45, 45, 45);
+  white-space: nowrap;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.tab.active {
+  background: rgb(30, 30, 30);
+  color: #ffffff;
+  border-top: 1px solid #007acc;
+}
+
+.tabClose {
+  font-size: 11px;
+  color: #777;
+  margin-left: 4px;
+  border-radius: 3px;
+  padding: 2px 3px;
+}
+
+.tabClose:hover {
+  background: rgba(255,255,255,0.1);
+  color: #ccc;
+}
+
+.tabDot {
+  font-size: 8px;
+  color: #aaa;
+  margin-left: 4px;
+}
+
+/* ===== BREADCRUMB ===== */
+.breadcrumb {
+  height: 22px;
+  background: rgb(30, 30, 30);
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  gap: 4px;
+  font-size: 12px;
+  color: #aaa;
+  border-bottom: 1px solid rgb(50, 50, 50);
+  flex-shrink: 0;
+}
+
+.breadSep {
+  font-size: 10px;
+  color: #666;
+}
+
+.breadcrumb span:hover {
+  color: #ddd;
+  cursor: pointer;
+}
+
+/* ===== IFRAME (embedded editor) ===== */
+iframe {
+  flex: 1;
+  display: block;
+  border: none;
+  width: 100%;
+}
+
+/* ===== STATUS BAR ===== */
+.statusBar {
+  height: 22px;
+  background: #007acc;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  font-size: 12px;
+  gap: 0;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  z-index: 999;
+}
+
+.statusItem {
+  padding: 0 8px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.statusItem:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+.statusRight {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+/* spinning sync icon */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.spin {
+  animation: spin 2s linear infinite;
+}
